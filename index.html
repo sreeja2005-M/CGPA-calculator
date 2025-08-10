@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGPA Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .container {
+        background: white;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        width: 90%;
+        max-width: 500px;
+    }
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+    table {
+        width: 100%;
+        margin-top: 15px;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 8px;
+        text-align: center;
+        border: 1px solid #ccc;
+    }
+    input {
+        width: 90%;
+        padding: 5px;
+        text-align: center;
+    }
+    button {
+        margin-top: 10px;
+        padding: 10px;
+        width: 100%;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    .remove-btn {
+        background: #dc3545;
+        border: none;
+        padding: 5px 10px;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .remove-btn:hover {
+        background: #b02a37;
+    }
+    .result {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: green;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>CGPA Calculator</h2>
+    <table id="subjectsTable">
+        <tr>
+            <th>Grade (0-10)</th>
+            <th>Credit Hours</th>
+            <th>Remove</th>
+        </tr>
+        <tr>
+            <td><input type="number" min="0" max="10" step="0.01" class="grade" oninput="calculateCGPA()"></td>
+            <td><input type="number" min="0" step="1" class="credit" oninput="calculateCGPA()"></td>
+            <td><button class="remove-btn" onclick="removeRow(this)">X</button></td>
+        </tr>
+    </table>
+    <button onclick="addRow()">+ Add Subject</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function addRow() {
+    let table = document.getElementById("subjectsTable");
+    let row = table.insertRow();
+    row.innerHTML = `
+        <td><input type="number" min="0" max="10" step="0.01" class="grade" oninput="calculateCGPA()"></td>
+        <td><input type="number" min="0" step="1" class="credit" oninput="calculateCGPA()"></td>
+        <td><button class="remove-btn" onclick="removeRow(this)">X</button></td>
+    `;
+}
+
+function removeRow(button) {
+    let row = button.parentNode.parentNode;
+    row.parentNode.removeChild(row);
+    calculateCGPA();
+}
+
+function calculateCGPA() {
+    let grades = document.querySelectorAll(".grade");
+    let credits = document.querySelectorAll(".credit");
+    
+    let totalCredits = 0, totalPoints = 0;
+    
+    for (let i = 0; i < grades.length; i++) {
+        let grade = parseFloat(grades[i].value);
+        let credit = parseFloat(credits[i].value);
+        
+        if (!isNaN(grade) && !isNaN(credit)) {
+            totalPoints += grade * credit;
+            totalCredits += credit;
+        }
+    }
+    
+    let resultElement = document.getElementById("result");
+    if (totalCredits > 0) {
+        let cgpa = (totalPoints / totalCredits).toFixed(2);
+        resultElement.innerHTML = `Your CGPA: ${cgpa}`;
+    } else {
+        resultElement.innerHTML = "";
+    }
+}
+</script>
+
+</body>
+</html>
